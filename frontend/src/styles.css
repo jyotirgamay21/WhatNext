@@ -1,0 +1,101 @@
+/* RESET */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #020617;
+    color: white;
+  }
+  
+  /* NAVBAR */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #020617;
+  }
+  
+  /* NAV LINKS */
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: 0.3s;
+  }
+  
+  nav a:hover {
+    color: #38bdf8;
+  }
+  
+  /* LOGIN BUTTON */
+  .login-btn {
+    padding: 8px 16px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  
+  .login-btn:hover {
+    background: #0ea5e9;
+    transform: scale(1.05);
+  }
+  
+  /* BUTTON GENERAL */
+  button {
+    transition: 0.3s;
+  }
+  
+  button:hover {
+    transform: scale(1.05);
+  }
+  
+  /* CARD STYLE */
+  .card {
+    background: #0f172a;
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+  }
+  
+  .card:hover {
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+  }
+  
+  /* INPUT FIELD */
+  input {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+  }
+  
+  /* GRAPH GLOW EFFECT */
+  svg polyline {
+    transition: 0.3s;
+  }
+  
+  svg polyline:hover {
+    filter: drop-shadow(0 0 12px cyan);
+  }
+  
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 768px) {
+  
+    nav {
+      flex-direction: column;
+      gap: 10px;
+    }
+  
+    /* STACK ITEMS */
+    .graphSection {
+      flex-direction: column;
+    }
+  
+    /* FORM BOX FIX */
+    .form-box {
+      width: 90%;
+    }
+  }
