@@ -1,6 +1,9 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 function Register() {
+  const navigate = useNavigate(); // ✅ ANDAR hona chahiye
+
   return (
     <div style={styles.container}>
       <div style={styles.box}>
@@ -9,7 +12,15 @@ function Register() {
         <input placeholder="Full Name" style={styles.input} />
         <input placeholder="Year of Study" style={styles.input} />
         <input placeholder="Branch" style={styles.input} />
-        <input placeholder="Skills" style={styles.input} />
+
+        {/* 🔥 SKILLS BUTTON */}
+        <button
+          style={styles.skillBtn}
+          onClick={() => navigate("/skills")}
+        >
+          🎯 Select Skills
+        </button>
+
         <input placeholder="Email (Gmail)" style={styles.input} />
         <input type="password" placeholder="Create Password" style={styles.input} />
         <input type="password" placeholder="Confirm Password" style={styles.input} />
@@ -45,6 +56,16 @@ const styles = {
     borderRadius: "6px",
     border: "none",
     outline: "none",
+  },
+
+  /* 🔥 NEW BUTTON STYLE */
+  skillBtn: {
+    padding: "10px",
+    background: "transparent",
+    border: "1px solid #38bdf8",
+    color: "#38bdf8",
+    borderRadius: "6px",
+    cursor: "pointer",
   },
 
   button: {

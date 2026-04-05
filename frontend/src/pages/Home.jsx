@@ -33,7 +33,7 @@ function Home() {
       {/* AI INPUT */}
       <AIInput />
 
-      {/* GRAPH SECTION (ONLY ONCE) */}
+      {/* GRAPH SECTION */}
       <Graph />
 
       {/* FEATURES */}
@@ -46,6 +46,24 @@ function Home() {
           <div style={styles.card}>📈 Job Trends Analysis</div>
           <div style={styles.card}>🎯 Skill Gap Detection</div>
         </div>
+      </div>
+
+      {/* 🔥 CONTACT SECTION */}
+      <div style={styles.contact}>
+        <h2>📩 Contact Us</h2>
+
+        <p style={styles.email}>
+          Email: <span>whatnext@gmail.com</span>
+        </p>
+
+        <p style={styles.desc}>
+          For any queries, suggestions or collaboration, feel free to reach out.
+        </p>
+      </div>
+
+      {/* 🔻 FOOTER */}
+      <div style={styles.footer}>
+        © 2026 WhatNext. All rights reserved.
       </div>
 
     </div>
@@ -126,6 +144,36 @@ const styles = {
     minWidth: "180px",
     backdropFilter: "blur(10px)",
     border: "1px solid rgba(255,255,255,0.1)",
+  },
+
+  /* 🔥 CONTACT */
+  contact: {
+    marginTop: "120px",
+    padding: "40px",
+    background: "#020617",
+    textAlign: "center",
+    borderTop: "1px solid rgba(255,255,255,0.1)",
+  },
+
+  email: {
+    marginTop: "10px",
+    fontSize: "16px",
+    color: "#38bdf8",
+  },
+
+  desc: {
+    marginTop: "10px",
+    color: "#94a3b8",
+    fontSize: "14px",
+  },
+
+  /* 🔻 FOOTER */
+  footer: {
+    textAlign: "center",
+    padding: "15px",
+    fontSize: "12px",
+    color: "#94a3b8",
+    background: "#020617",
   },
 };
 

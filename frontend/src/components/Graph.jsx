@@ -1,16 +1,59 @@
 import React from "react";
 
-function Graph() {
+function Graph({ growth, salary }) {
+
+  // 🔥 Agar data aaya hai → Job Trends graph dikhao
+  if (growth && salary) {
+
+    const generatePoints = (data) => {
+      const max = Math.max(...data);
+      const step = 150 / (data.length - 1);
+
+      return data
+        .map((val, i) => {
+          const x = 10 + i * step;
+          const y = 110 - (val / max) * 90;
+          return `${x},${y}`;
+        })
+        .join(" ");
+    };
+
+    return (
+      <div style={styles.trendContainer}>
+        
+        <svg width="220" height="130">
+          {/* Jobs Line */}
+          <polyline
+            points={generatePoints(growth)}
+            style={styles.jobsLine}
+          />
+
+          {/* Salary Line */}
+          <polyline
+            points={generatePoints(salary)}
+            style={styles.salaryLine}
+          />
+        </svg>
+
+        {/* Legend */}
+        <div style={styles.legend}>
+          <span style={{ color: "#22c55e" }}>● Jobs Growth</span>
+          <span style={{ color: "#38bdf8" }}>● Salary Trend</span>
+        </div>
+
+      </div>
+    );
+  }
+
+  // 🔥 Default = tera original HOME PAGE graph (unchanged)
   return (
     <div style={styles.container}>
 
       {/* LEFT GRAPH */}
       <div style={styles.graphWrapper}>
         
-        {/* Y AXIS */}
         <span style={styles.yLabel}>Without Guidance</span>
 
-        {/* GRAPH + X LABEL */}
         <div style={styles.graphContent}>
           <div style={styles.graphBox}>
             <svg width="100%" height="100%">
@@ -32,10 +75,8 @@ function Graph() {
       {/* RIGHT GRAPH */}
       <div style={styles.graphWrapper}>
         
-        {/* Y AXIS */}
         <span style={styles.yLabel}>WhatNext (Guidance)</span>
 
-        {/* GRAPH + X LABEL */}
         <div style={styles.graphContent}>
           <div style={styles.graphBox}>
             <svg width="100%" height="100%">
@@ -87,7 +128,6 @@ const styles = {
     overflow: "hidden",
   },
 
-  /* LEFT GRAPH LINE */
   lineLeft: {
     fill: "none",
     stroke: "#38bdf8",
@@ -95,7 +135,6 @@ const styles = {
     filter: "drop-shadow(0 0 6px #38bdf8)",
   },
 
-  /* RIGHT GRAPH LINE */
   lineRight: {
     fill: "none",
     stroke: "#22c55e",
@@ -108,7 +147,6 @@ const styles = {
     color: "#38bdf8",
   },
 
-  /* Y AXIS LABEL (LEFT SIDE) */
   yLabel: {
     writingMode: "vertical-rl",
     transform: "rotate(180deg)",
@@ -116,11 +154,34 @@ const styles = {
     color: "#94a3b8",
   },
 
-  /* X AXIS LABEL */
   xLabel: {
     marginTop: "8px",
     fontSize: "13px",
     color: "#94a3b8",
+  },
+
+  /* 🔥 NEW STYLES (Job Trends) */
+  trendContainer: {
+    marginTop: "20px",
+  },
+
+  jobsLine: {
+    fill: "none",
+    stroke: "#22c55e",
+    strokeWidth: "3",
+  },
+
+  salaryLine: {
+    fill: "none",
+    stroke: "#38bdf8",
+    strokeWidth: "3",
+  },
+
+  legend: {
+    marginTop: "10px",
+    display: "flex",
+    gap: "20px",
+    fontSize: "14px",
   },
 };
 

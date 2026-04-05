@@ -7,10 +7,8 @@ function Navbar() {
   return (
     <nav style={styles.nav}>
       
-      {/* LEFT LOGO */}
-      <div style={styles.left}>
-        🚀 WhatNext
-      </div>
+      {/* LOGO */}
+      <div style={styles.left}>🚀 WhatNext</div>
 
       {/* MENU */}
       <div
@@ -19,11 +17,11 @@ function Navbar() {
           ...(menuOpen ? styles.mobileMenu : {}),
         }}
       >
-        <Link to="/">Home</Link>
-        <Link to="/register">Register</Link>
-        <Link to="/performance">Performance</Link>
-        <Link to="/job-trends">Job Trends</Link>
-        <Link to="/contact">Contact</Link>
+        <Link to="/" style={styles.link}>Home</Link>
+        <Link to="/register" style={styles.link}>Register</Link>
+        <Link to="/performance" style={styles.link}>Performance</Link>
+        <Link to="/job-trends" style={styles.link}>Job Trends</Link>
+      
 
         <Link to="/login">
           <button style={styles.loginBtn}>Login</button>
@@ -59,6 +57,11 @@ const styles = {
     gap: "20px",
     alignItems: "center",
   },
+  link: {
+    textDecoration: "none",
+    color: "white",
+    fontSize: "15px",
+  },
   menu: {
     display: "none",
     fontSize: "25px",
@@ -84,11 +87,5 @@ const styles = {
     borderRadius: "10px",
   },
 };
-
-/* RESPONSIVE */
-if (window.innerWidth < 768) {
-  styles.menu.display = "block";
-  styles.right.display = "none";
-}
 
 export default Navbar;
